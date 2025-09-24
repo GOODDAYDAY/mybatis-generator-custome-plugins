@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+    PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+    "https://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+  <!--classPathEntry:jdbc driver -->
+  <classPathEntry
+      location="${user.home}/.m2/repository/mysql/mysql-connector-java/8.0.28/mysql-connector-java-8.0.28.jar"/>
+
+  <context id="dao" targetRuntime="MyBatis3DynamicSql">
+    <property name="autoDelimitKeywords" value="true"/>
+    <property name="beginningDelimiter" value="`"/>
+    <property name="endingDelimiter" value="`"/>
+    <plugin type="org.mybatis.generator.plugins.SerializablePlugin"/>
+    <plugin type="org.mybatis.generator.plugins.EqualsHashCodePlugin"/>
+    <plugin type="org.mybatis.generator.plugins.ToStringPlugin"/>
+    <plugin type="org.mybatis.generator.plugins.FluentBuilderMethodsPlugin"/>
+    <plugin type="com.goody.utils.mybatis.plugin.InsertIgnoreIntoPlugin"/>
+    <plugin type="com.goody.utils.mybatis.plugin.InsertOnDuplicateKeyPlugin"/>
+    <plugin type="com.goody.utils.mybatis.plugin.ReplaceIntoPlugin"/>
+    <plugin type="com.goody.utils.mybatis.plugin.DtoGeneratorPlugin"/>
+    <plugin type="com.goody.utils.mybatis.plugin.ServiceGeneratorPlugin"/>
+    <plugin type="com.goody.utils.mybatis.plugin.CustomerMapperPlugin"/>
+
+    <commentGenerator>
+      <property name="addRemarkComments" value="true"/>
+      <property name="suppressDate" value="true"/>
+    </commentGenerator>
+
+    <!-- ssh -L 3306:localhost:3306 root@206.189.147.173 -N -->
+    <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+                    connectionURL="jdbc:mysql://127.0.0.1:3306/toy?allowPublicKeyRetrieval=true"
+                    userId="gooddayday"
+                    password="gooddayday">
+      <property name="useSSL" value="false"/>
+      <property name="serverTimezone" value="Asia/Hong_Kong"/>
+      <property name="nullCatalogMeansCurrent" value="true"/>
+    </jdbcConnection>
+
+    <javaTypeResolver>
+      <property name="forceBigDecimals" value="true"/>
+      <!-- time field use LocalDate etc -->
+      <property name="useJSR310Types" value="true"/>
+    </javaTypeResolver>
+
+    <javaModelGenerator targetPackage="com.goody.utils.mybatis.plugin.model.entity" targetProject="src/main/java">
+      <property name="enableSubPackages" value="true"/>
+      <property name="trimStrings" value="true"/>
+    </javaModelGenerator>
+
+    <javaClientGenerator type="ANNOTATEDMAPPER" targetPackage="com.goody.utils.mybatis.plugin.model.dao"
+                         targetProject="src/main/java">
+      <property name="enableSubPackages" value="true"/>
+    </javaClientGenerator>
+
+    <table schema="toy" tableName="example_double_pk">
+      <property name="useActualColumnNames" value="false"/>
+    </table>
+
+    <table schema="toy" tableName="example_single_pk">
+      <property name="useActualColumnNames" value="false"/>
+    </table>
+
+  </context>
+</generatorConfiguration>

@@ -1,0 +1,6 @@
+com\goody\utils\mybatis\plugin\DtoGeneratorPlugin.class
+com\goody\utils\mybatis\plugin\InsertIgnoreIntoPlugin.class
+com\goody\utils\mybatis\plugin\ReplaceIntoPlugin.class
+com\goody\utils\mybatis\plugin\InsertOnDuplicateKeyPlugin.class
+com\goody\utils\mybatis\plugin\CustomerMapperPlugin.class
+com\goody\utils\mybatis\plugin\ServiceGeneratorPlugin.class
