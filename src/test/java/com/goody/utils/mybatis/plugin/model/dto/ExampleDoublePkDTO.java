@@ -1,12 +1,11 @@
 package com.goody.utils.mybatis.plugin.model.dto;
 
 import com.goody.utils.mybatis.plugin.model.entity.ExampleDoublePk;
+import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
 
 /**
  * DTO for ExampleDoublePk
@@ -41,21 +40,21 @@ public class ExampleDoublePkDTO {
         if (entity == null) {
             return null;
         }
-
+        
         return ExampleDoublePkDTO.builder()
-                .id(entity.getId())
-                .id2(entity.getId2())
-                .created(entity.getCreated())
-                .updated(entity.getUpdated())
-                .build();
+            .id(entity.getId())
+            .id2(entity.getId2())
+            .created(entity.getCreated())
+            .updated(entity.getUpdated())
+            .build();
     }
 
     public ExampleDoublePk toEntity() {
         return new ExampleDoublePk()
-                .withId(this.id)
-                .withId2(this.id2)
-                .withCreated(this.created)
-                .withUpdated(this.updated)
-                ;
+            .withId(this.id)
+            .withId2(this.id2)
+            .withCreated(this.created)
+            .withUpdated(this.updated)
+            ;
     }
 }

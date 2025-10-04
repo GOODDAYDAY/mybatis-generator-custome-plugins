@@ -111,13 +111,13 @@ public class ServiceGeneratorPlugin extends PluginAdapter {
         Method save = new Method("save");
         save.setVisibility(JavaVisibility.PUBLIC);
         save.setAbstract(true);
-        save.setReturnType(new FullyQualifiedJavaType("int"));
+        save.setReturnType(new FullyQualifiedJavaType("Long"));
         save.addParameter(new Parameter(dtoType, "dto"));
         save.addJavaDocLine("/**");
         save.addJavaDocLine(" * Save a single entity");
         save.addJavaDocLine(" *");
         save.addJavaDocLine(" * @param dto the DTO object to save");
-        save.addJavaDocLine(" * @return number of affected rows, 1 for success, 0 for failure");
+        save.addJavaDocLine(" * @return primary key id of saved entity, null if failed");
         save.addJavaDocLine(" */");
         serviceInterface.addMethod(save);
 
@@ -308,14 +308,15 @@ public class ServiceGeneratorPlugin extends PluginAdapter {
         Method save = new Method("save");
         save.setVisibility(JavaVisibility.PUBLIC);
         save.addAnnotation("@Override");
-        save.setReturnType(new FullyQualifiedJavaType("int"));
+        save.setReturnType(new FullyQualifiedJavaType("Long"));
         save.addParameter(new Parameter(dtoType, "dto"));
         save.addBodyLine("if (dto == null) {");
-        save.addBodyLine("    return 0;");
+        save.addBodyLine("    return null;");
         save.addBodyLine("}");
         save.addBodyLine("");
         save.addBodyLine(entityClassName + " entity = dto.toEntity();");
-        save.addBodyLine("return " + mapperFieldName + ".insert(entity);");
+        save.addBodyLine("int result = " + mapperFieldName + ".insertSelective(entity);");
+        save.addBodyLine("return result > 0 ? entity.getId() : null;");
         serviceImpl.addMethod(save);
 
         // saveBatch method

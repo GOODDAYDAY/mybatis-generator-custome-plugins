@@ -1,38 +1,37 @@
 package com.goody.utils.mybatis.plugin.model.dao;
 
 import jakarta.annotation.Generated;
+import java.sql.JDBCType;
+import java.time.LocalDateTime;
 import org.mybatis.dynamic.sql.AliasableSqlTable;
 import org.mybatis.dynamic.sql.SqlColumn;
 
-import java.sql.JDBCType;
-import java.time.LocalDateTime;
-
 public final class ExampleSinglePkDynamicSqlSupport {
-    @Generated(value = "org.mybatis.generator.api.MyBatisGenerator", comments = "Source Table: example_single_pk")
+    @Generated(value="org.mybatis.generator.api.MyBatisGenerator", comments="Source Table: example_single_pk")
     public static final ExampleSinglePk exampleSinglePk = new ExampleSinglePk();
 
     /**
      * Database Column Remarks:
-     * id
+     *   id
      */
-    @Generated(value = "org.mybatis.generator.api.MyBatisGenerator", comments = "Source field: example_single_pk.id")
+    @Generated(value="org.mybatis.generator.api.MyBatisGenerator", comments="Source field: example_single_pk.id")
     public static final SqlColumn<Long> id = exampleSinglePk.id;
 
     /**
      * Database Column Remarks:
-     * create time
+     *   create time
      */
-    @Generated(value = "org.mybatis.generator.api.MyBatisGenerator", comments = "Source field: example_single_pk.created")
+    @Generated(value="org.mybatis.generator.api.MyBatisGenerator", comments="Source field: example_single_pk.created")
     public static final SqlColumn<LocalDateTime> created = exampleSinglePk.created;
 
     /**
      * Database Column Remarks:
-     * update time
+     *   update time
      */
-    @Generated(value = "org.mybatis.generator.api.MyBatisGenerator", comments = "Source field: example_single_pk.updated")
+    @Generated(value="org.mybatis.generator.api.MyBatisGenerator", comments="Source field: example_single_pk.updated")
     public static final SqlColumn<LocalDateTime> updated = exampleSinglePk.updated;
 
-    @Generated(value = "org.mybatis.generator.api.MyBatisGenerator", comments = "Source Table: example_single_pk")
+    @Generated(value="org.mybatis.generator.api.MyBatisGenerator", comments="Source Table: example_single_pk")
     public static final class ExampleSinglePk extends AliasableSqlTable<ExampleSinglePk> {
         public final SqlColumn<Long> id = column("id", JDBCType.BIGINT);
 

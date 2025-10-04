@@ -1,7 +1,6 @@
 package com.goody.utils.mybatis.plugin.service.interfaces;
 
 import com.goody.utils.mybatis.plugin.model.dto.ExampleDoublePkDTO;
-
 import java.util.List;
 
 /**
@@ -13,9 +12,9 @@ public interface IExampleDoublePkService {
      * Save a single entity
      *
      * @param dto the DTO object to save
-     * @return number of affected rows, 1 for success, 0 for failure
+     * @return primary key id of saved entity, null if failed
      */
-    int save(ExampleDoublePkDTO dto);
+    Long save(ExampleDoublePkDTO dto);
 
     /**
      * Batch save entities
@@ -36,7 +35,7 @@ public interface IExampleDoublePkService {
     /**
      * Delete entity by primary key
      *
-     * @param id  id
+     * @param id id
      * @param id2 id2
      * @return number of affected rows, 1 for success, 0 for failure
      */
@@ -45,7 +44,7 @@ public interface IExampleDoublePkService {
     /**
      * Find entity by primary key
      *
-     * @param id  id
+     * @param id id
      * @param id2 id2
      * @return DTO object, null if not found
      */

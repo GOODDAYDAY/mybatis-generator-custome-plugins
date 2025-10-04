@@ -5,11 +5,10 @@ import com.goody.utils.mybatis.plugin.model.dao.customer.CustomerExampleSinglePk
 import com.goody.utils.mybatis.plugin.model.dto.ExampleSinglePkDTO;
 import com.goody.utils.mybatis.plugin.model.entity.ExampleSinglePk;
 import com.goody.utils.mybatis.plugin.service.interfaces.IExampleSinglePkService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  * Service implementation for ExampleSinglePk
@@ -24,39 +23,40 @@ public class ExampleSinglePkServiceImpl implements IExampleSinglePkService {
     private CustomerExampleSinglePkMapper customerExampleSinglePkMapper;
 
     @Override
-    public int save(ExampleSinglePkDTO dto) {
+    public Long save(ExampleSinglePkDTO dto) {
         if (dto == null) {
-            return 0;
+                return null;
         }
-
+        
         ExampleSinglePk entity = dto.toEntity();
-        return exampleSinglePkMapper.insert(entity);
+        int result = exampleSinglePkMapper.insertSelective(entity);
+        return result > 0 ? entity.getId() : null;
     }
 
     @Override
     public int saveBatch(List<ExampleSinglePkDTO> dtoList) {
         if (dtoList == null || dtoList.isEmpty()) {
-            return 0;
+                return 0;
         }
-
+        
         List<ExampleSinglePk> entityList = dtoList.stream()
                 .filter(dto -> dto != null)
                 .map(ExampleSinglePkDTO::toEntity)
                 .collect(Collectors.toList());
-
+        
         if (entityList.isEmpty()) {
-            return 0;
+                return 0;
         }
-
+        
         return exampleSinglePkMapper.insertMultiple(entityList);
     }
 
     @Override
     public int update(ExampleSinglePkDTO dto) {
         if (dto == null) {
-            return 0;
+                return 0;
         }
-
+        
         ExampleSinglePk entity = dto.toEntity();
         return exampleSinglePkMapper.updateByPrimaryKey(entity);
     }
@@ -64,18 +64,18 @@ public class ExampleSinglePkServiceImpl implements IExampleSinglePkService {
     @Override
     public int deleteById(Long id) {
         if (id == null) {
-            return 0;
+                return 0;
         }
-
+        
         return exampleSinglePkMapper.deleteByPrimaryKey(id);
     }
 
     @Override
     public ExampleSinglePkDTO findById(Long id) {
         if (id == null) {
-            return null;
+                return null;
         }
-
+        
         ExampleSinglePk entity = exampleSinglePkMapper.selectByPrimaryKey(id).orElse(null);
         return entity != null ? ExampleSinglePkDTO.fromEntity(entity) : null;
     }

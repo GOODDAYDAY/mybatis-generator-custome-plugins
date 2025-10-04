@@ -1,7 +1,6 @@
 package com.goody.utils.mybatis.plugin.service.interfaces;
 
 import com.goody.utils.mybatis.plugin.model.dto.ExampleSinglePkDTO;
-
 import java.util.List;
 
 /**
@@ -13,9 +12,9 @@ public interface IExampleSinglePkService {
      * Save a single entity
      *
      * @param dto the DTO object to save
-     * @return number of affected rows, 1 for success, 0 for failure
+     * @return primary key id of saved entity, null if failed
      */
-    int save(ExampleSinglePkDTO dto);
+    Long save(ExampleSinglePkDTO dto);
 
     /**
      * Batch save entities

@@ -5,11 +5,10 @@ import com.goody.utils.mybatis.plugin.model.dao.customer.CustomerExampleDoublePk
 import com.goody.utils.mybatis.plugin.model.dto.ExampleDoublePkDTO;
 import com.goody.utils.mybatis.plugin.model.entity.ExampleDoublePk;
 import com.goody.utils.mybatis.plugin.service.interfaces.IExampleDoublePkService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  * Service implementation for ExampleDoublePk
@@ -24,39 +23,40 @@ public class ExampleDoublePkServiceImpl implements IExampleDoublePkService {
     private CustomerExampleDoublePkMapper customerExampleDoublePkMapper;
 
     @Override
-    public int save(ExampleDoublePkDTO dto) {
+    public Long save(ExampleDoublePkDTO dto) {
         if (dto == null) {
-            return 0;
+                return null;
         }
-
+        
         ExampleDoublePk entity = dto.toEntity();
-        return exampleDoublePkMapper.insert(entity);
+        int result = exampleDoublePkMapper.insertSelective(entity);
+        return result > 0 ? entity.getId() : null;
     }
 
     @Override
     public int saveBatch(List<ExampleDoublePkDTO> dtoList) {
         if (dtoList == null || dtoList.isEmpty()) {
-            return 0;
+                return 0;
         }
-
+        
         List<ExampleDoublePk> entityList = dtoList.stream()
                 .filter(dto -> dto != null)
                 .map(ExampleDoublePkDTO::toEntity)
                 .collect(Collectors.toList());
-
+        
         if (entityList.isEmpty()) {
-            return 0;
+                return 0;
         }
-
+        
         return exampleDoublePkMapper.insertMultiple(entityList);
     }
 
     @Override
     public int update(ExampleDoublePkDTO dto) {
         if (dto == null) {
-            return 0;
+                return 0;
         }
-
+        
         ExampleDoublePk entity = dto.toEntity();
         return exampleDoublePkMapper.updateByPrimaryKey(entity);
     }
@@ -64,24 +64,24 @@ public class ExampleDoublePkServiceImpl implements IExampleDoublePkService {
     @Override
     public int deleteById(Long id, Long id2) {
         if (id == null) {
-            return 0;
+                return 0;
         }
         if (id2 == null) {
-            return 0;
+                return 0;
         }
-
+        
         return exampleDoublePkMapper.deleteByPrimaryKey(id, id2);
     }
 
     @Override
     public ExampleDoublePkDTO findById(Long id, Long id2) {
         if (id == null) {
-            return null;
+                return null;
         }
         if (id2 == null) {
-            return null;
+                return null;
         }
-
+        
         ExampleDoublePk entity = exampleDoublePkMapper.selectByPrimaryKey(id, id2).orElse(null);
         return entity != null ? ExampleDoublePkDTO.fromEntity(entity) : null;
     }
